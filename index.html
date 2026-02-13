@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>San Valentín 💙</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <canvas id="hearts"></canvas>
+
+  <main class="wrap">
+    <section class="card">
+      <p class="badge">💌 Para ti</p>
+
+      <h1 class="title">
+        Feliz San Valentín, <span id="name">Mi amor</span> 💙
+      </h1>
+
+      <!-- TEXTO INICIAL (EL QUE ME PEDISTE) -->
+      <p
+        class="typewriter"
+        id="message"
+        data-text="Te quiero, te he querido y siempre te querré. Ojalá poder pasar este dia juntos, te echo demasiado de menos."
+      ></p>
+
+      <div class="controls">
+        <button class="btn" id="replay">Repetir mensaje</button>
+      </div>
+    </section>
+
+    <!-- CONTADOR (sale cuando termina el typewriter) -->
+    <section class="counter hidden" id="counter">
+      <h2>💙 Tiempo desde que empezamos</h2>
+      <p class="sub">Desde el <strong>07/03/2025</strong> hasta hoy.</p>
+
+      <div class="time-grid">
+        <div class="time-box">
+          <p class="num" id="days">0</p>
+          <p class="lbl">días</p>
+        </div>
+        <div class="time-box">
+          <p class="num" id="hours">0</p>
+          <p class="lbl">horas</p>
+        </div>
+        <div class="time-box">
+          <p class="num" id="mins">0</p>
+          <p class="lbl">min</p>
+        </div>
+        <div class="time-box">
+          <p class="num" id="secs">0</p>
+          <p class="lbl">seg</p>
+        </div>
+      </div>
+
+      <p class="tiny" id="exactLine"></p>
+
+      <div class="final">
+        <button class="btn btn-love" id="surprise">...</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal sorpresa -->
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modal-card">
+      <p class="modal-title">💙</p>
+      <p class="modal-text" id="finalText">
+        Se que no es mucha cosa, pero queria hacerte un detalle jiji
+      </p>
+      <button class="btn" id="closeModal">Cerrar</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

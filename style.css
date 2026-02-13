@@ -1,0 +1,219 @@
+:root{
+  --bg1:#071018;
+  --bg2:#0b1e33;
+  --card:#ffffff0f;
+  --card2:#ffffff12;
+  --text:#f6fbff;
+  --muted:#cbe3ff;
+  --accent:#3aa8ff;   /* azul */
+  --accent2:#78d3ff;  /* azul clarito */
+  --shadow: 0 20px 60px rgba(0,0,0,.45);
+}
+
+*{ box-sizing:border-box; }
+html,body{ height:100%; }
+
+body{
+  margin:0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color:var(--text);
+  background: radial-gradient(1100px 600px at 20% 10%, #0f3a67 0%, transparent 60%),
+              radial-gradient(900px 600px at 90% 30%, #0a5a7a 0%, transparent 55%),
+              linear-gradient(180deg, var(--bg1), var(--bg2));
+  overflow-x:hidden;
+}
+
+/* Canvas */
+#hearts{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  z-index:0;
+  pointer-events:none;
+}
+
+.wrap{
+  position:relative;
+  z-index:1;
+  max-width:980px;
+  margin:0 auto;
+  padding:28px 16px 70px;
+}
+
+.card{
+  margin-top:28px;
+  padding:28px 22px;
+  border-radius:22px;
+  background: linear-gradient(180deg, var(--card), var(--card2));
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(255,255,255,.14);
+  backdrop-filter: blur(10px);
+}
+
+.badge{
+  display:inline-block;
+  padding:8px 12px;
+  border-radius:999px;
+  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.12);
+  color: var(--muted);
+  margin:0 0 14px;
+  font-size:14px;
+}
+
+.title{
+  margin:0 0 14px;
+  font-size: clamp(28px, 3.8vw, 44px);
+}
+
+.typewriter{
+  margin:0;
+  line-height:1.65;
+  font-size: 18px;
+  color: var(--muted);
+  min-height: 90px;
+  white-space: pre-wrap;
+}
+
+.controls{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:18px;
+}
+
+.btn{
+  appearance:none;
+  border: 1px solid rgba(255,255,255,.18);
+  background: rgba(255,255,255,.10);
+  color: var(--text);
+  padding: 10px 14px;
+  border-radius: 14px;
+  cursor:pointer;
+  transition: transform .12s ease, background .2s ease, border .2s ease;
+  font-weight: 600;
+}
+.btn:hover{ transform: translateY(-1px); background: rgba(255,255,255,.14); }
+.btn:active{ transform: translateY(0px) scale(.99); }
+
+.btn-love{
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  border-color: transparent;
+}
+
+/* Counter card */
+.counter{
+  margin-top:24px;
+  padding:22px;
+  border-radius:22px;
+  background: linear-gradient(180deg, var(--card), var(--card2));
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(255,255,255,.14);
+  backdrop-filter: blur(10px);
+}
+
+.counter h2{
+  margin:0 0 6px;
+  font-size: 24px;
+}
+
+.sub{
+  margin:0 0 18px;
+  color: var(--muted);
+}
+
+.time-grid{
+  display:grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap:10px;
+}
+
+.time-box{
+  border-radius:18px;
+  border: 1px solid rgba(255,255,255,.14);
+  background: rgba(255,255,255,.06);
+  padding: 14px 12px;
+  text-align:center;
+}
+
+.num{
+  margin:0;
+  font-size: clamp(26px, 4vw, 42px);
+  font-weight:800;
+  letter-spacing:.5px;
+}
+
+.lbl{
+  margin:4px 0 0;
+  color: var(--muted);
+  font-weight:600;
+}
+
+.tiny{
+  margin:12px 0 0;
+  color: rgba(203,227,255,.9);
+  font-size: 14px;
+}
+
+.final{
+  margin-top:18px;
+  display:flex;
+  justify-content:center;
+}
+
+/* Animación de entrada del contador */
+.hidden{
+  opacity:0;
+  transform: translateY(18px) scale(.98);
+  filter: blur(6px);
+  pointer-events:none;
+}
+
+.show{
+  opacity:1;
+  transform: translateY(0) scale(1);
+  filter: blur(0);
+  pointer-events:auto;
+  transition: opacity .7s ease, transform .7s ease, filter .7s ease;
+}
+
+/* Modal */
+.modal{
+  position:fixed;
+  inset:0;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  background: rgba(0,0,0,.65);
+  z-index: 60;
+  padding: 18px;
+}
+.modal.showModal{ display:flex; }
+
+.modal-card{
+  width: min(560px, 92vw);
+  border-radius: 22px;
+  background: linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,.08));
+  border: 1px solid rgba(255,255,255,.16);
+  box-shadow: var(--shadow);
+  padding: 22px;
+  text-align:center;
+  backdrop-filter: blur(12px);
+}
+
+.modal-title{
+  font-size: 40px;
+  margin: 0 0 6px;
+}
+
+.modal-text{
+  margin: 0 0 14px;
+  line-height:1.6;
+  font-size: 18px;
+}
+
+/* Responsive */
+@media (max-width: 720px){
+  .time-grid{ grid-template-columns: repeat(2, 1fr); }
+}
